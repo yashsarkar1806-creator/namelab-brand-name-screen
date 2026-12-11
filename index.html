@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NameLab: brand name screening for marketers</title>
+<meta name="description" content="In-browser brand-name screen: pronounceability, spelling, rival look-alikes, descriptiveness, negative meanings, handle fit and a spell-back test. Synthetic demo data.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>NameLab</h1><p>Screen brand-name candidates before you fall in love with one. Heuristic, runs fully in your browser, nothing is uploaded.</p></header>
+<nav role="tablist"><button data-tab="screen" class="on">1 · Screen names</button><button data-tab="gen">2 · Generate ideas</button><button data-tab="spell">3 · Spell-back test</button><button data-tab="method">Method</button></nav>
+<main>
+<section id="screen" class="tab on">
+  <div class="grid">
+    <div class="card">
+      <label for="names">Candidate names (one per line)</label><textarea id="names" rows="9"></textarea>
+      <label for="rivals">Existing rival brands to avoid sounding like</label><textarea id="rivals" rows="4"></textarea>
+      <div class="row"><div><label for="cat">Category</label><select id="cat"></select></div>
+      <div><label for="min">Hide verdicts below</label><select id="filter"><option value="all">Show all</option><option value="Maybe">Maybe and better</option><option value="Shortlist">Shortlist only</option></select></div></div>
+      <div class="row"><button id="run" class="primary">Screen names</button><button id="sample">Load demo data</button></div>
+      <p class="note">Demo data is synthetic: the candidate names and rival brands are invented for the fictional skincare brand "Dewleaf".</p>
+    </div>
+    <div class="card" id="out" aria-live="polite"><p class="note">Press "Screen names".</p></div>
+  </div>
+</section>
+<section id="gen" class="tab"><div class="card">
+  <div class="row"><div><label for="gn">How many</label><input id="gn" type="number" min="1" max="40" value="12"></div><div><label for="gs">Seed (same seed, same list)</label><input id="gs" type="number" value="42"></div><div><label for="gm">Only keep names scoring at least</label><input id="gm" type="number" value="70" min="0" max="100"></div></div>
+  <button id="gen-run" class="primary">Generate coined names</button><button id="gen-add">Add all to screen list</button>
+  <ul id="gen-out" class="chips"></ul>
+  <p class="note">Names are built from invented sound blocks (e.g. "lum" + "ora"). They are starting points: check a real trademark register and the domain before using any.</p></div></section>
+<section id="spell" class="tab"><div class="card">
+  <label for="sb-name">Name you read aloud</label><input id="sb-name" value="Lumora">
+  <label for="sb-resp">What respondents typed after hearing it (one per line)</label><textarea id="sb-resp" rows="8"></textarea>
+  <button id="sb-run" class="primary">Score spell-back</button><button id="sb-demo">Load synthetic responses</button>
+  <div id="sb-out" aria-live="polite"></div>
+  <p class="note">Say the name aloud to 20+ people, have them type what they heard, paste the answers. Below ~70% exact, expect customers to mistype your URL.</p></div></section>
+<section id="method" class="tab"><div class="card">
+  <h2>How the score works</h2><p>Score = weighted blend (0 to 100), minus 15 per negative-meaning flag.</p><table id="wt"></table>
+  <ul><li><b>Pronounceability:</b> vowel ratio, consonant runs, awkward pairs, syllable count.</li><li><b>Spelling:</b> penalises ph/ck, soft c, silent letters, double letters, digits.</li><li><b>Distinctiveness:</b> Descriptive (weak), Suggestive, Coined (strong) using a small category word list.</li><li><b>Rivals:</b> spelling distance plus a sound-alike key.</li><li><b>Meanings:</b> a tiny illustrative English/Hindi list, not exhaustive. Ask native speakers.</li></ul>
+  <p class="note">This is a screening heuristic, not legal advice and not a trademark search.</p></div></section>
+</main>
+<footer>MIT licensed · synthetic demo data · <a href="https://github.com/yashsarkar1806-creator/namelab-brand-name-screen">source</a></footer>
+<script src="core.js"><\/script><script src="app.js"><\/script></body></html>
